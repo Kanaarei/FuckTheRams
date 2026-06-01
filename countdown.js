@@ -1,6 +1,6 @@
 (() => {
-  // Countdown ends at: Apr 23, 2026 5:00 PM PST
-  const targetUtcMs = Date.UTC(2026, 3, 24, 0, 0, 0);
+  // Countdown ends at: Dec 25, 2026 5:00 PM PST
+  const targetUtcMs = Date.UTC(2026, 12, 25, 0, 0, 0);
 
   const elDays = document.getElementById("days");
   const elHours = document.getElementById("hours");
@@ -25,7 +25,7 @@
 
     if (diff <= 0) {
       setValues(0, 0, 0, 0);
-      elStatus.textContent = "Countdown to NFL Draft 2026";
+      elStatus.textContent = "Countdown to Seahawks vs. Rams - December 25th, 2026";
       return;
     }
 

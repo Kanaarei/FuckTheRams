@@ -36,7 +36,7 @@
     const seconds = totalSeconds % 60;
 
     setValues(days, hours, minutes, seconds);
-    elStatus.textContent = "Countdown to NFL Draft 2026";
+    elStatus.textContent = "Countdown to Seahawks vs. Rams - December 25th, 2026";
   }
 
   tick();

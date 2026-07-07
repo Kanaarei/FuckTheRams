@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oahu Trip Itinerary — Aug 2026</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f2ec;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2c2c2a;
+  }
+  header {
+    background: #ffffff;
+    padding: 20px 16px 16px;
+    border-bottom: 1px solid #e0ddd2;
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  header p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b6a63;
+  }
+  .legend {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+  .tag {
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .tag.booked { background: #eaf3de; color: #27500a; }
+  .tag.needs { background: #faeeda; color: #633806; }
+  .tag.none { background: #e6e4da; color: #5f5e5a; }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 12px 0;
+    padding: 10px 14px;
+    background: #fffef9;
+    border: 1px solid #e5e2d8;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #6b6a63;
+  }
+  .toolbar .save-status {
+    font-size: 12px;
+  }
+  .toolbar .actions {
+    display: flex;
+    gap: 8px;
+  }
+  .toolbar button {
+    font: inherit;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #d8d5c8;
+    background: #ffffff;
+    color: #2c2c2a;
+    cursor: pointer;
+  }
+  .toolbar button:hover { background: #f0eee3; }
+  .toolbar button.primary {
+    background: #2c2c2a;
+    color: #ffffff;
+    border-color: #2c2c2a;
+  }
+  .toolbar button.primary:hover { background: #46443f; }
+
+  .day {
+    background: #ffffff;
+    margin: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid #e5e2d8;
+    padding: 14px 16px;
+  }
+  .day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .day-date {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .day-num {
+    font-size: 12px;
+    color: #9a988e;
+  }
+  .day-theme {
+    font-size: 13px;
+    color: #6b6a63;
+    margin-bottom: 8px;
+  }
+  .day-plan {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .meals {
+    border-top: 1px solid #eeece3;
+    padding-top: 8px;
+  }
+  .meal-row {
+    font-size: 13px;
+    color: #6b6a63;
+    line-height: 1.6;
+  }
+  .meal-row span.label {
+    color: #9a988e;
+    display: inline-block;
+    width: 66px;
+  }
+  .status-row {
+    margin-top: 10px;
+  }
+  .status {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+  .status.booked { background: #eaf3de; color: #27500a; }
+  .status.needs { background: #faeeda; color: #633806; }
+  .status.none { background: #e6e4da; color: #5f5e5a; }
+
+  .needbook {
+    margin: 16px 12px 24px;
+    background: #faeeda;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #633806;
+    line-height: 1.6;
+  }
+  .needbook .title {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: #9a988e;
+    padding: 12px 16px 24px;
+  }
+
+  /* Editable field styling */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 4px;
+    padding: 1px 4px;
+    margin: -1px -4px;
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  [contenteditable="true"]:hover {
+    background: #f0eee3;
+  }
+  [contenteditable="true"]:focus {
+    background: #fffcef;
+    box-shadow: 0 0 0 2px #d8cfa8;
+  }
+  [contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: #b6b3a4;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="save-status" id="saveStatus">Edits autosave in this browser.</span>
+  <span class="actions">
+    <button type="button" onclick="downloadHTML()">Download edited copy</button>
+    <button type="button" onclick="resetEdits()">Reset to original</button>
+  </span>
+</div>
+
+<header>
+  <h1 contenteditable="true" data-key="title" data-placeholder="Trip title">Oahu trip itinerary</h1>
+  <p contenteditable="true" data-key="subtitle" data-placeholder="Dates · party · hotel · car">Aug 16&ndash;29, 2026 &middot; Family of 4 &middot; Aulani Ko Olina &middot; Tesla Model 3</p>
+</header>
+
+<div class="legend">
+  <span class="tag booked">Booked</span>
+  <span class="tag needs">Needs booking</span>
+  <span class="tag none">No booking needed</span>
+  <span style="color:#9a988e;">&middot; click a day's status badge to change it</span>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d1-date">Sun Aug 16</span>
+    <span class="day-num">Day 1</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d1-theme" data-placeholder="Theme">Arrive &middot; North Shore</div>
+  <div class="day-plan" contenteditable="true" data-key="d1-plan" data-placeholder="Activities">Fly SEA&rarr;HNL ~2pm &middot; pick up Tesla &middot; drive to North Shore &middot; check in Aulani</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d1-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d1-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d1-dinner" data-placeholder="Add plan">Kono's (Haleiwa)</span></div>
+  </div>
+  <div class="status-row"><span class="status booked" data-key="d1-status" onclick="cycleStatus(this)">Booked</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d2-date">Mon Aug 17</span>
+    <span class="day-num">Day 2</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d2-theme" data-placeholder="Theme">Pool + luau</div>
+  <div class="day-plan" contenteditable="true" data-key="d2-plan" data-placeholder="Activities">Pool day at Aulani &middot; evening Mauka Warriors Luau (Ko Olina shuttle)</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d2-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d2-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d2-dinner" data-placeholder="Add plan">Included with luau</span></div>
+  </div>
+  <div class="status-row"><span class="status booked" data-key="d2-status" onclick="cycleStatus(this)">Booked</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d3-date">Tue Aug 18</span>
+    <span class="day-num">Day 3</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d3-theme" data-placeholder="Theme">Windward</div>
+  <div class="day-plan" contenteditable="true" data-key="d3-plan" data-placeholder="Activities">21 Degrees Estate cacao tour 10:30am &middot; Lanikai Beach (park at Kailua Beach Park) &middot; Kailua Town</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d3-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d3-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d3-dinner" data-placeholder="Add plan">Paia Fish Market (Kailua)</span></div>
+  </div>
+  <div class="status-row"><span class="status needs" data-key="d3-status" onclick="cycleStatus(this)">Needs booking</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d4-date">Wed Aug 19</span>
+    <span class="day-num">Day 4</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d4-theme" data-placeholder="Theme">Waikiki + magic show</div>
+  <div class="day-plan" contenteditable="true" data-key="d4-plan" data-placeholder="Activities">Waikiki + Ala Moana &middot; Magical Mystery Show evening</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d4-breakfast" data-placeholder="Add plan">YogurStory (join Yelp waitlist before leaving)</span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d4-lunch" data-placeholder="Add plan">Itchy Butt</span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d4-dinner" data-placeholder="Add plan">Waikiki area</span></div>
+  </div>
+  <div class="status-row"><span class="status booked" data-key="d4-status" onclick="cycleStatus(this)">Booked</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d5-date">Thu Aug 20</span>
+    <span class="day-num">Day 5</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d5-theme" data-placeholder="Theme">Farm + sea</div>
+  <div class="day-plan" contenteditable="true" data-key="d5-plan" data-placeholder="Activities">Dole Plantation morning &middot; Frankie's Nursery (Waimanalo, confirm hours) &middot; Sea Life Park (closed Tue, confirmed open)</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d5-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d5-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d5-dinner" data-placeholder="Add plan">Ko Olina flex (Kickin Kajun / La Tour / Island Vintage / Side Street)</span></div>
+  </div>
+  <div class="status-row"><span class="status needs" data-key="d5-status" onclick="cycleStatus(this)">Needs booking</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d6-date">Fri Aug 21</span>
+    <span class="day-num">Day 6</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d6-theme" data-placeholder="Theme">Goat farm + pool</div>
+  <div class="day-plan" contenteditable="true" data-key="d6-plan" data-placeholder="Activities">Sweet Land Farm goat dairy tour 10am (Waialua) &middot; pool afternoon</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d6-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d6-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d6-dinner" data-placeholder="Add plan">Ko Olina flex</span></div>
+  </div>
+  <div class="status-row"><span class="status needs" data-key="d6-status" onclick="cycleStatus(this)">Needs booking</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d7-date">Sat Aug 22</span>
+    <span class="day-num">Day 7</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d7-theme" data-placeholder="Theme">Swap meet + train</div>
+  <div class="day-plan" contenteditable="true" data-key="d7-plan" data-placeholder="Activities">Aloha Stadium Swap Meet morning &middot; Hawaiian Railway noon train (done ~2pm) &middot; rack rate night at Aulani</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d7-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d7-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d7-dinner" data-placeholder="Add plan">Hali'a by Side Street Inn (Wai Kai)</span></div>
+  </div>
+  <div class="status-row"><span class="status needs" data-key="d7-status" onclick="cycleStatus(this)">Needs booking</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d8-date">Sun Aug 23</span>
+    <span class="day-num">Day 8</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d8-theme" data-placeholder="Theme">Diamond Head + zoo</div>
+  <div class="day-plan" contenteditable="true" data-key="d8-plan" data-placeholder="Activities">Diamond Head early am (reserve at hawaiistateparks.org) &middot; Honolulu Zoo</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d8-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d8-lunch" data-placeholder="Add plan">South Shore Grill</span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d8-dinner" data-placeholder="Add plan">The Pig and the Lady (Chinatown, reserve)</span></div>
+  </div>
+  <div class="status-row"><span class="status needs" data-key="d8-status" onclick="cycleStatus(this)">Needs booking</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d9-date">Mon Aug 24</span>
+    <span class="day-num">Day 9</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d9-theme" data-placeholder="Theme">PCC full day</div>
+  <div class="day-plan" contenteditable="true" data-key="d9-plan" data-placeholder="Activities">Polynesian Cultural Center (opens 11am) &middot; H&#257;: Breath of Life evening show</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d9-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d9-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d9-dinner" data-placeholder="Add plan">Included with PCC</span></div>
+  </div>
+  <div class="status-row"><span class="status booked" data-key="d9-status" onclick="cycleStatus(this)">Booked</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d10-date">Tue Aug 25</span>
+    <span class="day-num">Day 10</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d10-theme" data-placeholder="Theme">Pool day</div>
+  <div class="day-plan" contenteditable="true" data-key="d10-plan" data-placeholder="Activities">Aulani pool all day &middot; rest day</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d10-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d10-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d10-dinner" data-placeholder="Add plan">Kickin Kajun Kapolei</span></div>
+  </div>
+  <div class="status-row"><span class="status none" data-key="d10-status" onclick="cycleStatus(this)">No booking needed</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d11-date">Wed Aug 26</span>
+    <span class="day-num">Day 11</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d11-theme" data-placeholder="Theme">Waikiki + Cirque</div>
+  <div class="day-plan" contenteditable="true" data-key="d11-plan" data-placeholder="Activities">Waikiki &middot; Cirque du Soleil 'Auana evening</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d11-breakfast" data-placeholder="Add plan">Aloha Kitchen (7:30am)</span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d11-lunch" data-placeholder="Add plan">Helena's Hawaiian Food (Liliha)</span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d11-dinner" data-placeholder="Add plan">Waikiki pre-show</span></div>
+  </div>
+  <div class="status-row"><span class="status booked" data-key="d11-status" onclick="cycleStatus(this)">Booked</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d12-date">Thu Aug 27</span>
+    <span class="day-num">Day 12</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d12-theme" data-placeholder="Theme">North Shore</div>
+  <div class="day-plan" contenteditable="true" data-key="d12-plan" data-placeholder="Activities">Byodo-In Temple morning &middot; Waimea Valley + Falls &middot; Pipeline Beach</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d12-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d12-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d12-dinner" data-placeholder="Add plan">TBD North Shore (Kono's again?)</span></div>
+  </div>
+  <div class="status-row"><span class="status none" data-key="d12-status" onclick="cycleStatus(this)">No booking needed</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d13-date">Fri Aug 28</span>
+    <span class="day-num">Day 13</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d13-theme" data-placeholder="Theme">Fruit farm + luau</div>
+  <div class="day-plan" contenteditable="true" data-key="d13-plan" data-placeholder="Activities">Lokoea Farms tropical fruit tour (Haleiwa, confirm Fri) &middot; drive back to Ko Olina &middot; Ka W&#257;'a Luau evening at Aulani</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d13-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d13-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d13-dinner" data-placeholder="Add plan">Included with luau</span></div>
+  </div>
+  <div class="status-row"><span class="status needs" data-key="d13-status" onclick="cycleStatus(this)">Needs booking</span></div>
+</div>
+
+<div class="day">
+  <div class="day-head">
+    <span class="day-date" contenteditable="true" data-key="d14-date">Sat Aug 29</span>
+    <span class="day-num">Day 14</span>
+  </div>
+  <div class="day-theme" contenteditable="true" data-key="d14-theme" data-placeholder="Theme">Depart</div>
+  <div class="day-plan" contenteditable="true" data-key="d14-plan" data-placeholder="Activities">Check out &middot; bags in car &middot; Waikiki beach + shops &middot; depart HNL ~9pm &rarr; SEA</div>
+  <div class="meals">
+    <div class="meal-row"><span class="label">Breakfast:</span> <span contenteditable="true" data-key="d14-breakfast" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Lunch:</span> <span contenteditable="true" data-key="d14-lunch" data-placeholder="Add plan"></span></div>
+    <div class="meal-row"><span class="label">Dinner:</span> <span contenteditable="true" data-key="d14-dinner" data-placeholder="Add plan">Lulu's Waikiki</span></div>
+  </div>
+  <div class="status-row"><span class="status booked" data-key="d14-status" onclick="cycleStatus(this)">Booked</span></div>
+</div>
+
+<div class="needbook">
+  <div class="title">Still needs booking</div>
+  <div contenteditable="true" data-key="needbook" data-placeholder="List what's still unbooked">Diamond Head &middot; Sea Life Park &middot; Sweet Land Farm &middot; Hawaiian Railway &middot; 21 Degrees Estate &middot; Lokoea Farms &middot; Pig and the Lady reservation &middot; Aulani Aug 22 (DVC rental pending)</div>
+</div>
+
+<footer contenteditable="true" data-key="footer" data-placeholder="Footer note">Updated Jul 6, 2026 &middot; Estimated trip total ~$19,000</footer>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'oahuItineraryEdits';
+  var STATUS_STATES = [
+    { cls: 'booked', label: 'Booked' },
+    { cls: 'needs', label: 'Needs booking' },
+    { cls: 'none', label: 'No booking needed' }
+  ];
+  var saveTimer = null;
+  var saveStatusEl = document.getElementById('saveStatus');
+
+  function currentState() {
+    var state = {};
+    document.querySelectorAll('[contenteditable][data-key]').forEach(function (el) {
+      state[el.getAttribute('data-key')] = el.innerHTML;
+    });
+    document.querySelectorAll('.status[data-key]').forEach(function (el) {
+      var found = STATUS_STATES.find(function (s) { return el.classList.contains(s.cls); });
+      state[el.getAttribute('data-key')] = found ? found.cls : 'none';
+    });
+    return state;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentState()));
+      if (saveStatusEl) {
+        var now = new Date();
+        saveStatusEl.textContent = 'Saved to this browser at ' + now.toLocaleTimeString();
+      }
+    } catch (e) {
+      if (saveStatusEl) saveStatusEl.textContent = 'Could not save locally (storage unavailable).';
+    }
+  }
+
+  function debouncedSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 400);
+  }
+
+  function applyStatus(el, cls) {
+    var found = STATUS_STATES.find(function (s) { return s.cls === cls; }) || STATUS_STATES[2];
+    el.className = 'status ' + found.cls;
+    el.textContent = found.label;
+  }
+
+  window.cycleStatus = function (el) {
+    var current = STATUS_STATES.findIndex(function (s) { return el.classList.contains(s.cls); });
+    var next = STATUS_STATES[(current + 1) % STATUS_STATES.length];
+    applyStatus(el, next.cls);
+    save();
+  };
+
+  window.downloadHTML = function () {
+    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'oahu-itinerary.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  };
+
+  window.resetEdits = function () {
+    if (!confirm('Discard your local edits and reload the last hosted version?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  };
+
+  function loadState() {
+    var raw;
+    try {
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      return;
+    }
+    if (!raw) return;
+    var state;
+    try {
+      state = JSON.parse(raw);
+    } catch (e) {
+      return;
+    }
+    Object.keys(state).forEach(function (key) {
+      var textEl = document.querySelector('[contenteditable][data-key="' + key + '"]');
+      if (textEl) {
+        textEl.innerHTML = state[key];
+        return;
+      }
+      var statusEl = document.querySelector('.status[data-key="' + key + '"]');
+      if (statusEl) applyStatus(statusEl, state[key]);
+    });
+    if (saveStatusEl) saveStatusEl.textContent = 'Loaded your saved edits from this browser.';
+  }
+
+  document.querySelectorAll('[contenteditable]').forEach(function (el) {
+    el.addEventListener('input', debouncedSave);
+    el.addEventListener('blur', function () {
+      if (el.innerHTML === '<br>') el.innerHTML = '';
+    });
+  });
+
+  loadState();
+})();
+</script>
+
+</body>
+</html>

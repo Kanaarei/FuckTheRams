@@ -179,8 +179,7 @@
     background: #fffcef;
     box-shadow: 0 0 0 2px #d8cfa8;
   }
-  [contenteditable="true"]:empty::before {
-    content: attr(data-placeholder);
+  [contenteditable="true"].is-placeholder {
     color: #b6b3a4;
     font-style: italic;
   }
@@ -210,7 +209,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d1-date">Sun Aug 16</span>
+    <span class="day-date" contenteditable="true" data-key="d1-date" data-placeholder="Date">Sun Aug 16</span>
     <span class="day-num">Day 1</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d1-theme" data-placeholder="Theme">Arrive &middot; North Shore</div>
@@ -225,7 +224,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d2-date">Mon Aug 17</span>
+    <span class="day-date" contenteditable="true" data-key="d2-date" data-placeholder="Date">Mon Aug 17</span>
     <span class="day-num">Day 2</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d2-theme" data-placeholder="Theme">Pool + luau</div>
@@ -240,7 +239,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d3-date">Tue Aug 18</span>
+    <span class="day-date" contenteditable="true" data-key="d3-date" data-placeholder="Date">Tue Aug 18</span>
     <span class="day-num">Day 3</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d3-theme" data-placeholder="Theme">Windward</div>
@@ -255,7 +254,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d4-date">Wed Aug 19</span>
+    <span class="day-date" contenteditable="true" data-key="d4-date" data-placeholder="Date">Wed Aug 19</span>
     <span class="day-num">Day 4</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d4-theme" data-placeholder="Theme">Waikiki + magic show</div>
@@ -270,7 +269,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d5-date">Thu Aug 20</span>
+    <span class="day-date" contenteditable="true" data-key="d5-date" data-placeholder="Date">Thu Aug 20</span>
     <span class="day-num">Day 5</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d5-theme" data-placeholder="Theme">Farm + sea</div>
@@ -285,7 +284,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d6-date">Fri Aug 21</span>
+    <span class="day-date" contenteditable="true" data-key="d6-date" data-placeholder="Date">Fri Aug 21</span>
     <span class="day-num">Day 6</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d6-theme" data-placeholder="Theme">Goat farm + pool</div>
@@ -300,7 +299,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d7-date">Sat Aug 22</span>
+    <span class="day-date" contenteditable="true" data-key="d7-date" data-placeholder="Date">Sat Aug 22</span>
     <span class="day-num">Day 7</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d7-theme" data-placeholder="Theme">Swap meet + train</div>
@@ -315,7 +314,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d8-date">Sun Aug 23</span>
+    <span class="day-date" contenteditable="true" data-key="d8-date" data-placeholder="Date">Sun Aug 23</span>
     <span class="day-num">Day 8</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d8-theme" data-placeholder="Theme">Diamond Head + zoo</div>
@@ -330,7 +329,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d9-date">Mon Aug 24</span>
+    <span class="day-date" contenteditable="true" data-key="d9-date" data-placeholder="Date">Mon Aug 24</span>
     <span class="day-num">Day 9</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d9-theme" data-placeholder="Theme">PCC full day</div>
@@ -345,7 +344,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d10-date">Tue Aug 25</span>
+    <span class="day-date" contenteditable="true" data-key="d10-date" data-placeholder="Date">Tue Aug 25</span>
     <span class="day-num">Day 10</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d10-theme" data-placeholder="Theme">Pool day</div>
@@ -360,7 +359,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d11-date">Wed Aug 26</span>
+    <span class="day-date" contenteditable="true" data-key="d11-date" data-placeholder="Date">Wed Aug 26</span>
     <span class="day-num">Day 11</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d11-theme" data-placeholder="Theme">Waikiki + Cirque</div>
@@ -375,7 +374,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d12-date">Thu Aug 27</span>
+    <span class="day-date" contenteditable="true" data-key="d12-date" data-placeholder="Date">Thu Aug 27</span>
     <span class="day-num">Day 12</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d12-theme" data-placeholder="Theme">North Shore</div>
@@ -390,7 +389,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d13-date">Fri Aug 28</span>
+    <span class="day-date" contenteditable="true" data-key="d13-date" data-placeholder="Date">Fri Aug 28</span>
     <span class="day-num">Day 13</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d13-theme" data-placeholder="Theme">Fruit farm + luau</div>
@@ -405,7 +404,7 @@
 
 <div class="day">
   <div class="day-head">
-    <span class="day-date" contenteditable="true" data-key="d14-date">Sat Aug 29</span>
+    <span class="day-date" contenteditable="true" data-key="d14-date" data-placeholder="Date">Sat Aug 29</span>
     <span class="day-num">Day 14</span>
   </div>
   <div class="day-theme" contenteditable="true" data-key="d14-theme" data-placeholder="Theme">Depart</div>
@@ -436,10 +435,22 @@
   var saveTimer = null;
   var saveStatusEl = document.getElementById('saveStatus');
 
+  function showPlaceholder(el) {
+    el.textContent = el.getAttribute('data-placeholder') || '';
+    el.classList.add('is-placeholder');
+  }
+
+  function clearPlaceholder(el) {
+    if (el.classList.contains('is-placeholder')) {
+      el.textContent = '';
+      el.classList.remove('is-placeholder');
+    }
+  }
+
   function currentState() {
     var state = {};
     document.querySelectorAll('[contenteditable][data-key]').forEach(function (el) {
-      state[el.getAttribute('data-key')] = el.innerHTML;
+      state[el.getAttribute('data-key')] = el.classList.contains('is-placeholder') ? '' : el.innerHTML;
     });
     document.querySelectorAll('.status[data-key]').forEach(function (el) {
       var found = STATUS_STATES.find(function (s) { return el.classList.contains(s.cls); });
@@ -514,6 +525,7 @@
       var textEl = document.querySelector('[contenteditable][data-key="' + key + '"]');
       if (textEl) {
         textEl.innerHTML = state[key];
+        textEl.classList.remove('is-placeholder');
         return;
       }
       var statusEl = document.querySelector('.status[data-key="' + key + '"]');
@@ -522,14 +534,25 @@
     if (saveStatusEl) saveStatusEl.textContent = 'Loaded your saved edits from this browser.';
   }
 
+  function initPlaceholders() {
+    document.querySelectorAll('[contenteditable][data-key]').forEach(function (el) {
+      if (el.textContent.trim() === '') showPlaceholder(el);
+    });
+  }
+
   document.querySelectorAll('[contenteditable]').forEach(function (el) {
+    el.addEventListener('focus', function () {
+      clearPlaceholder(el);
+    });
     el.addEventListener('input', debouncedSave);
     el.addEventListener('blur', function () {
       if (el.innerHTML === '<br>') el.innerHTML = '';
+      if (el.textContent.trim() === '') showPlaceholder(el);
     });
   });
 
   loadState();
+  initPlaceholders();
 })();
 </script>
 

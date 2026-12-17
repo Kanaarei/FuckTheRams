@@ -1,6 +1,6 @@
 (() => {
   // Countdown ends at: Dec 25, 2026 5:00 PM PST
-  const targetUtcMs = Date.UTC(2026, 12, 25, 0, 0, 0);
+  const targetUtcMs = Date.UTC(2026, 11, 26, 1, 0, 0); // months are 0-based; 5 PM PST = 01:00 UTC next day
 
   const elDays = document.getElementById("days");
   const elHours = document.getElementById("hours");
